@@ -38,7 +38,7 @@ That's the same as `qemu-system-i386 -kernel yassoos.bin`.
 
 ### Option 3: as a normal virtual machine (UTM or VirtualBox)
 
-Use **YassoOS.iso**, a bootable disk.
+Download **YassoOS.iso**, a bootable disk, from the [Releases page](https://github.com/Yassin-Mohammed6/YassoOS/releases/latest).
 
 - **UTM (Mac):** Create a New VM, choose **Emulate**, then **Other**, pick `YassoOS.iso` as the boot image, set the architecture to **x86_64 / i386**, and start it.
 - **VirtualBox:** New VM, type **Other**, version **Other/Unknown**, no hard disk, then put `YassoOS.iso` in the CD drive and start it.
