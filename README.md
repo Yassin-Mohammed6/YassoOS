@@ -25,7 +25,7 @@ Made by Yasin. Watch the video on my YouTube channel, **Level Up**.
 3. Open Terminal in the folder and run:
 
 ```
-./run.sh
+sh run.sh
 ```
 
 That's the same as `qemu-system-i386 -kernel yassoos.bin`.
