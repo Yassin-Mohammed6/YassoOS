@@ -1,0 +1,3 @@
+*.o
+iso/
+.DS_Store
