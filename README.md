@@ -10,7 +10,7 @@ Type something:
 hi youtube, this is yassoos
 ```
 
-Made by Yasin. Watch the video on my YouTube channel, **Level Up**.
+Made by Yasin. Watch the video on my YouTube channel, **Level Up Projects**.
 
 ---
 
