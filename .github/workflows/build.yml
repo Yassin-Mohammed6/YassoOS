@@ -1,8 +1,8 @@
-name: Build YassoOS
+name: Build the first tiny kernel
 
+# Builds YassoOS 0.1, the first tiny kernel in this folder.
+# Run it by hand from the Actions tab. Yasso OS 2.0 is on the Releases page.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -27,13 +27,11 @@ jobs:
       - name: Put them on the Releases page
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: YassoOS (latest build)
+          tag_name: v0.1-tiny
+          name: YassoOS 0.1 (first tiny kernel)
           body: |
-            Ready-to-run YassoOS, built automatically from the code.
-            - YassoOS.iso: boot disk for UTM, VirtualBox or QEMU (-cdrom YassoOS.iso)
-            - yassoos.bin: run with qemu-system-i386 -kernel yassoos.bin
+            My first tiny kernel, where YassoOS started. For the full Yasso OS 2.0, see the latest release.
           files: |
             YassoOS.iso
             yassoos.bin
-          make_latest: true
+          make_latest: false
