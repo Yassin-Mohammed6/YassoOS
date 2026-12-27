@@ -1,71 +1,57 @@
-# YassoOS
+# Yasso OS 2.0 "Nile"
 
 **My own operating system, written from scratch in C and assembly.**
 
-YassoOS is its own kernel: it doesn't use any Windows, macOS or Linux code. It prints a hello message straight to the screen, and you can type on it with a keyboard driver I wrote myself.
-
-```
-Hello from my own OS!
-Type something:
-hi youtube, this is yassoos
-```
+Yasso OS boots on its own, with its own logo, kernel and window system. It is not an app inside Windows or macOS. It has a glass desktop with widgets, a menu bar, a Dock that grows under your mouse, a Launcher, a lock screen, a screensaver and a setup assistant that creates your account.
 
 Made by Yasin. Watch the video on my YouTube channel, **Level Up Projects**.
 
----
+## Apps
 
-## Try it (no coding needed)
-
-### Option 1: Mac or Linux, one command
-
-1. Install QEMU (a free virtual machine) once:
-   - Mac: `brew install qemu` (needs [Homebrew](https://brew.sh))
-   - Linux: `sudo apt install qemu-system-x86`
-2. Download this project (green **Code** button, then **Download ZIP**) and unzip it.
-3. Open Terminal in the folder and run:
-
-```
-sh run.sh
-```
-
-That's the same as `qemu-system-i386 -kernel yassoos.bin`.
-
-### Option 2: Windows
-
-1. Install QEMU from [qemu.org/download](https://www.qemu.org/download/#windows).
-2. Download this project and unzip it.
-3. Double-click **run.bat**.
-
-### Option 3: as a normal virtual machine (UTM or VirtualBox)
-
-Download **YassoOS.iso**, a bootable disk, from the [Releases page](https://github.com/Yassin-Mohammed6/YassoOS/releases/latest).
-
-- **UTM (Mac):** Create a New VM, choose **Emulate**, then **Other**, pick `YassoOS.iso` as the boot image, set the architecture to **x86_64 / i386**, and start it.
-- **VirtualBox:** New VM, type **Other**, version **Other/Unknown**, no hard disk, then put `YassoOS.iso` in the CD drive and start it.
-
-Click inside the window and start typing.
-
----
-
-## How it works
-
-| File | What it does |
+| | |
 | --- | --- |
-| `boot.s` | Assembly. Marks the file as bootable (Multiboot header), sets up a stack, then jumps into the kernel. |
-| `kernel.c` | The kernel in C. Clears the screen, writes text straight into video memory (`0xB8000`), and reads the keyboard from port `0x60`. |
-| `linker.ld` | Tells the linker to load the kernel at 1 MB in memory. |
-| `Makefile` | Builds everything. |
+| **Work** | Write, Sheets (formulas and charts), Slides (themes, full-screen Play), Notes, Reminders, Calendar |
+| **Connect** | Web (built-in pages), Mail, Messages (with the Yasso Assistant), Phone |
+| **Create** | Photos, Paint |
+| **Play** | Chess against Yasso AI (Easy, Medium, Hard), 2048 |
+| **Utilities** | Files, Locate, Terminal, Calculator, Clock, Settings, App Center |
 
-## Build it yourself
+Clock and 2048 install from the App Center.
 
-You need a 32-bit x86 compiler.
+## Download
 
-- Linux: `sudo apt install build-essential gcc-multilib grub-pc-bin xorriso`, then `make` (and `make iso` for the disk).
-- Mac: `brew install i686-elf-gcc i686-elf-binutils`, then `make CC=i686-elf-gcc AS=i686-elf-as LD=i686-elf-ld`.
+Get **YassoOS-2.0.iso** from the [Releases page](https://github.com/Yassin-Mohammed6/YassoOS/releases/latest).
 
-## What's next
+## Run it in a virtual machine
 
-- Shift and capital letters
-- Scrolling text
-- Simple commands like `help` and `clear`
-- Booting on a real computer
+### Mac (QEMU)
+
+1. Install QEMU once: `brew install qemu` (needs [Homebrew](https://brew.sh)).
+2. Put `YassoOS-2.0.iso` in your Downloads folder, open Terminal and paste:
+
+```
+cd ~/Downloads
+qemu-img create -f raw yasso-disk.img 64M
+qemu-system-i386 -cdrom YassoOS-2.0.iso -drive file=yasso-disk.img,format=raw,if=ide -m 256 -vga std -rtc base=localtime
+```
+
+Create the disk only once (it keeps your account and files). After that, run just the last line.
+Click inside the window to use the mouse. On Macs with Apple chips it runs a little slower, because QEMU imitates a PC.
+
+### UTM (Mac)
+
+New VM, choose **Emulate**, then **Other**, pick `YassoOS-2.0.iso`, give it 256 MB of memory and a small IDE drive.
+
+### Windows
+
+**VirtualBox:** new VM, Type **Other**, Version **Other/Unknown**, 256 MB of memory and a small IDE hard disk. Put the ISO in the optical drive. Under System, set the pointing device to **PS/2 Mouse**.
+
+## Using it
+
+- **F4** opens the Launcher. **Ctrl+Space** searches apps and files.
+- The logo menu (top left) has Settings, Lock Screen, Restart and Shut Down.
+- In Terminal, type `help`. Try `neofetch`.
+
+## About the code in this folder
+
+The source files here (`boot.s`, `kernel.c`) are my **first tiny kernel**, where YassoOS started: it prints a hello message and lets you type. The full Yasso OS 2.0 source code is coming soon.
