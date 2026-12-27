@@ -2,7 +2,7 @@
 
 **My own operating system, written from scratch in C and assembly.**
 
-YassoOS boots on its own, with no Windows, no macOS and no Linux underneath. It prints a hello message straight to the screen, and you can type on it with a keyboard driver I wrote myself.
+YassoOS is its own kernel: it doesn't use any Windows, macOS or Linux code. It prints a hello message straight to the screen, and you can type on it with a keyboard driver I wrote myself.
 
 ```
 Hello from my own OS!
